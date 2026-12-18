@@ -35,7 +35,7 @@ async def createDeck() -> bool:
 # REMOVE CARD FROM DECK
 # ================================================
 async def removeCard(SUIT:str, RANK:str) -> bool:
-    if (await cardExists(SUIT=SUIT, RANK=RANK)):
+    if (await cardExists(DECK=deck, SUIT=SUIT, RANK=RANK)):
         deck[SUIT].remove(RANK)
         return True
     else:
