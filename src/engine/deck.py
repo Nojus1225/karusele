@@ -1,6 +1,7 @@
 # ================================================
 # IMPORTS
 # ================================================
+from src.utils.cardExists import cardExists
 
 # ================================================
 # DECK
@@ -29,3 +30,13 @@ async def createDeck() -> bool:
             deck[SUIT].append(RANK)
     deck["JOKER"] = ["11", "15", "20"]
     return True
+
+# ================================================
+# REMOVE CARD FROM DECK
+# ================================================
+async def removeCard(SUIT:str, RANK:str) -> bool:
+    if (await cardExists(SUIT=SUIT, RANK=RANK)):
+        deck[SUIT].remove(RANK)
+        return True
+    else:
+        return False
